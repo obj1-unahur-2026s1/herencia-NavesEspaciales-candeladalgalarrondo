@@ -1,9 +1,23 @@
-import example.pepita
+import naves.*
 
-describe "group of tests for pepita" {
 
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
-  }
+test "pasajeros escapan duplicando velocidad" {
 
+    const p = new Pasajeros(pasajeros = 3)
+
+    p.acelerar(1000)
+    p.recibirAmenaza()
+
+    assert.that(p.velocidad() >= 2000)
 }
+
+const p = new Pasajeros(pasajeros = 5)
+
+test "pasajeros duplican velocidad al escapar" {
+
+    p.acelerar(1000)
+    p.recibirAmenaza()
+
+    assert.that(p.velocidad() >= 2000)
+}
+
